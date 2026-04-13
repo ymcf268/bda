@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Ahmet Abi 25</title>
+<style>
+    html, body {
+        margin: 0;
+        height: 100%;
+        font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, sans-serif;
+        overflow: hidden;
+        background-color: #222;
+    }
+
+    .bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url(ahmet.png);
+        background-size: cover;
+        background-position: center;
+        filter: blur(15px);
+        transition: filter 1.5s ease-in-out;
+        z-index: 1;
+    }
+
+    .bg.clear {
+        filter: blur(0px); 
+    }
+
+    .post-it-stack {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 320px;
+        height: 320px;
+        z-index: 10;
+    }
+
+    .post-it {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        padding: 30px;
+        box-sizing: border-box;
+        box-shadow: 3px 6px 15px rgba(0,0,0,0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 26px;
+        font-weight: bold;
+        color: #333;
+        cursor: pointer;
+        transition: transform 0.5s ease, opacity 0.5s ease;
+        user-select: none;
+    }
+
+    .post-it:nth-child(1) { background: #ffb3ba; transform: rotate(-4deg); z-index: 1; }
+    .post-it:nth-child(2) { background: #baffc9; transform: rotate(3deg); z-index: 2; }
+    .post-it:nth-child(3) { background: #bae1ff; transform: rotate(-2deg); z-index: 3; }
+    .post-it:nth-child(4) { background: #ffffba; transform: rotate(5deg); z-index: 4; }
+    .post-it:nth-child(5) { background: #fdfd96; transform: rotate(-1deg); z-index: 5; }
+
+    .post-it.hide {
+        opacity: 0;
+        transform: translateY(-100px) rotate(20deg) scale(1.1);
+        pointer-events: none;
+    }
+
+    .final-message {
+        position: absolute;
+        top: 25%; 
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 3rem;
+        color: white;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.9), -1px -1px 4px rgba(0,0,0,0.6);
+        font-weight: bold;
+        text-align: center;
+        opacity: 0;
+        transition: opacity 2s ease 1s;
+        z-index: 20;
+        pointer-events: none;
+    }
+
+    .signature {
+        position: absolute;
+        bottom: 30px;
+        right: 30px;
+        font-size: 2rem;
+        color: white;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
+        font-weight: bold;
+        opacity: 0;
+        transition: opacity 2s ease 1.5s;
+        z-index: 20;
+        pointer-events: none;
+    }
+
+    .show-text {
+        opacity: 1;
+    }
+</style>
+</head>
+<body>
+
+<div class="bg" id="mainBg"></div>
+
+<div class="post-it-stack" id="notesContainer">
+    <div class="post-it">İyi ki doğdun abicim!</div>
+    <div class="post-it">Birlikte daha nice senelere...</div>
+    <div class="post-it">Senin gibi bir abim olduğu için çok şanslıyım.</div>
+    <div class="post-it">Her zaman en büyük destekçim oldun!</div>
+    <div class="post-it">Bu notların altına bak bakalım ne var... (Tıkla!)</div>
+</div>
+
+<div class="final-message" id="thanksMsg">
+    25 yilindada abim olduğun için teşekkür ederim!
+</div>
+<div class="signature" id="sigText">
+    (en kucuk kardesin yusuf(ymcmikicey)snap eklersin belki streak yapariz:) )
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const notes = document.querySelectorAll('.post-it');
+        const notesArray = Array.from(notes).reverse();
+        let clickCount = 0;
+
+        notesArray.forEach((note, index) => {
+            note.addEventListener("click", () => {
+                if (index !== clickCount) return;
+
+                note.classList.add("hide");
+                clickCount++;
+
+                if (clickCount === notesArray.length) {
+                    document.getElementById('mainBg').classList.add('clear');
+                    document.getElementById('thanksMsg').classList.add('show-text');
+                    document.getElementById('sigText').classList.add('show-text');
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
